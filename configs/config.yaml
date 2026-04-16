@@ -1,0 +1,32 @@
+# EchoSoul Configuration
+# All values can be overridden with environment variables prefixed ECHOSOUL_.
+# Example: ECHOSOUL_SERVER_PORT=9090  ECHOSOUL_LLM_API_KEY=sk-...
+
+server:
+  port: 8080
+  api_key: "dev-key"       # Change in production; set via ECHOSOUL_SERVER_API_KEY
+
+llm:
+  base_url: "https://api.deepseek.com/v1"
+  api_key: ""              # Set via ECHOSOUL_LLM_API_KEY
+  model: "deepseek-chat"
+
+embedding:
+  base_url: "https://api.deepseek.com/v1"
+  api_key: ""              # Defaults to llm.api_key if using the same provider
+  model: "text-embedding-v3"
+  dimension: 1024
+
+milvus:
+  address: "localhost:19530"
+  collection_name: "echosoul_memories"
+
+db:
+  path: "echosoul.db"
+
+chunker:
+  chunk_size: 512          # tokens per chunk
+  chunk_overlap: 64        # overlapping tokens between adjacent chunks
+
+log:
+  level: "info"            # debug | info | warn | error
